@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Chef & Shopper - Digital Fridge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Chef & Shopper</h1>
+            <p class="subtitle">Your Zero-Waste Kitchen Assistant</p>
+        </header>
+
+        <main>
+            <section id="expiring-items-section" class="card">
+                <h2>Digital Fridge - Expiring Items</h2>
+                <div class="filter-controls">
+                    <label for="days-filter">Show items expiring in:</label>
+                    <select id="days-filter">
+                        <option value="3">3 days</option>
+                        <option value="7" selected>7 days</option>
+                        <option value="14">14 days</option>
+                        <option value="30">30 days</option>
+                    </select>
+                    <button id="refresh-btn" class="btn-primary">Refresh</button>
+                </div>
+                <div id="loading" class="loading">Loading...</div>
+                <div id="error-message" class="error-message" style="display: none;"></div>
+                <table id="expiring-items-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Quantity</th>
+                            <th>Category</th>
+                            <th>Expiry Date</th>
+                            <th>Days Until Expiry</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expiring-items-tbody">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="inventory-section" class="card">
+                <h2>Full Inventory</h2>
+                <form id="add-inventory-form" class="inventory-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="item-name">Item Name</label>
+                            <input type="text" id="item-name" name="itemName" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Quantity</label>
+                            <input type="number" step="0.01" id="quantity" name="quantity" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="unit">Unit</label>
+                            <input type="text" id="unit" name="unit" placeholder="e.g. kg, g, L, pcs" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <input type="text" id="category" name="category" placeholder="e.g. Dairy, Vegetables" />
+                        </div>
+                        <div class="form-group">
+                            <label for="expiry-date">Expiry Date</label>
+                            <input type="date" id="expiry-date" name="expiryDate" required />
+                        </div>
+                        <div class="form-group form-group-button">
+                            <button type="submit" class="btn-primary">Add Item</button>
+                        </div>
+                    </div>
+                </form>
+                <button id="load-inventory-btn" class="btn-secondary">Load All Items</button>
+                <table id="inventory-table" class="data-table" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Quantity</th>
+                            <th>Unit</th>
+                            <th>Category</th>
+                            <th>Expiry Date</th>
+                            <th>Date Added</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-tbody">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="recipes-section" class="card">
+                <h2>AI Recipe Ingredients</h2>
+                <div class="recipe-input-layout">
+                    <form id="ai-recipe-form" class="recipe-input-form">
+                        <label for="ai-recipe-name">Dish Name</label>
+                        <div class="recipe-input-row">
+                            <input
+                                type="text"
+                                id="ai-recipe-name"
+                                class="recipe-input"
+                                placeholder="e.g. apple pancakes, veggie pasta, chicken curry"
+                                autocomplete="off"
+                                required />
+                            <button type="submit" class="btn-primary">Analyze Recipe</button>
+                            <button type="button" id="edit-ai-ingredients-btn" class="btn-secondary" disabled>Edit Ingredients</button>
+                            <button type="button" id="save-ai-recipe-btn" class="btn-secondary" disabled>Save As Recipe</button>
+                        </div>
+                        <p class="subtitle" style="margin-top: 8px;">
+                            The AI will infer the core food ingredients and typical quantities for this dish.
+                        </p>
+                    </form>
+                    <table id="ai-ingredients-table" class="data-table" style="margin-top: 15px;">
+                        <thead>
+                            <tr>
+                                <th>Ingredient</th>
+                                <th>Quantity</th>
+                                <th>Unit</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ai-ingredients-tbody">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    Enter a dish name above and click "Analyze Recipe".
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="assistant-section" class="card">
+                <h2>Kitchen Assistant</h2>
+                <div class="chat-container">
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="chat-message bot">
+                            <div class="chat-bubble">
+                                Hi, I am your Smart Chef assistant. Ask me what you can cook with your current inventory or how to plan your shopping.
+                            </div>
+                        </div>
+                    </div>
+                    <form id="chat-form" class="chat-input-row">
+                        <input
+                            type="text"
+                            id="chat-input"
+                            class="chat-input"
+                            placeholder="Type your question about recipes or inventory..."
+                            autocomplete="off"
+                            required />
+                        <button type="submit" class="btn-primary chat-send-btn">Send</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Smart Chef & Shopper - Phase 1: Digital Fridge Dashboard</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
